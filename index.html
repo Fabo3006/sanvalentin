@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿San Valentín? 💘</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #2b2b2b;
+    }
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      padding: 28px 26px 30px;
+      max-width: 420px;
+      width: calc(100% - 32px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-bottom: 14px;
+    }
+    .message {
+      font-size: 1.02rem;
+      line-height: 1.45;
+      margin: 16px 0 20px;
+    }
+    .highlight {
+      font-weight: 600;
+    }
+    .btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 18px;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+    }
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+    .yes:hover { transform: translateY(-1px); box-shadow: 0 10px 18px rgba(0,0,0,0.16); }
+    .maybe {
+      background: #ffd166;
+      color: #2b2b2b;
+    }
+    .maybe:hover { transform: translateY(-1px); box-shadow: 0 10px 18px rgba(0,0,0,0.16); }
+    .hidden { display: none; }
+
+    /* corazones */
+    .heart {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #ff4d6d;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: #ff4d6d;
+      border-radius: 50%;
+    }
+    .heart::before { top: -8px; left: 0; }
+    .heart::after { left: -8px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(110vh) rotate(45deg); }
+      100% { transform: translateY(-10vh) rotate(45deg); }
+    }
+
+    .footer {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <h1>Hola, mi princesa hermosa 💖</h1>
+
+
+    <div class="message" id="msg1">
+      Quería intentar algo un poco más original, <span class="highlight">hecho a mi manera</span>.
+      Obviamente porque quiero mejorar cada vez más en lo que preparo para ti jiji
+    </div>
+
+    <div class="message" id="msg2">
+      Quiero que este San Valentín sea mucho mejor que el anterior. Quiero que todo salga perfecto
+      <br><br>
+      No puedo cambiar lo que pasó, pero sí puedo cambiar lo que pasará, quiero que 
+      <span class="highlight">todo sea mejor contigo</span>.
+    </div>
+
+    <div class="message" id="question">
+      So, here goes the main question:
+      <br><br>
+      <span class="highlight">¿Quieres ser mi San Valentín?</span> 😌💘
+    </div>
+
+<div class="btns" id="buttons">
+  <button class="yes" onclick="sayYes()">Obvio que sí mi, príncipe hermoso 💕</button>
+  <button class="maybe" onclick="tease()">Esa pregunta va de más, siempre serás mi San Valentín 💘</button>
+  <br><br>
+</div>
+
+
+    <div class="message hidden" id="yesMsg">
+      🥹💖 <span class="highlight">Prometo esforzarme, escucharte y hacerte sonreír.</span>
+      <br><br>
+      Gracias por seguir eligiéndonos.
+      <br><br>
+      <span class="highlight">Feliz San Valentín</span> ❤️
+    </div>
+
+    <div class="message hidden" id="teaseMsg">
+      Ya lo dijistee, siempre seré tu San Valentín jiji 🤭
+      <br><br>
+      <span class="highlight">Plan desbloqueado:</span> buena compañía, risas, y un San Valentín que valga la pena.
+    </div>
+
+    <div class="footer">Di que tiii</div>
+  </div>
+
+  <script>
+    // corazones aleatorios
+    const card = document.getElementById('card');
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.style.left = Math.random() * 100 + '%';
+      h.style.animationDuration = (4 + Math.random() * 4) + 's';
+      h.style.opacity = 0.4 + Math.random() * 0.6;
+      card.appendChild(h);
+    }
+
+    function sayYes() {
+  const music = document.getElementById('music');
+  music.volume = 0.25;
+  music.play().catch(err => {
+    console.log("El navegador bloqueó el audio:", err);
+  });
+
+  document.getElementById('buttons').classList.add('hidden');
+  document.getElementById('yesMsg').classList.remove('hidden');
+}
+
+
+
+    function tease() {
+  const music = document.getElementById('music');
+  music.volume = 0.25;
+  music.play().catch(err => {
+    console.log("El navegador bloqueó el audio:", err);
+  });
+
+  document.getElementById('buttons').classList.add('hidden');
+  document.getElementById('teaseMsg').classList.remove('hidden');
+}
+
+  </script>
+<audio id="music" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio.
+</audio>
+
+</body>
+</html>
